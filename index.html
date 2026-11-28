@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CobraFácil: cobre seus clientes sem constrangimento</title>
+<meta name="description" content="O app que organiza suas cobranças, deixa a mensagem pronta no WhatsApp e emite o recibo em um toque.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050d0a;--bg2:#0a1a13;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#f4fbf7;--mut:#9bb8aa;--pri:#2cc48b;--pri2:#0f9d6b;--yel:#ffd23f;--red:#ff6b5e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050d0a;--tx:#f4fbf7}}
+:root[data-theme="dark"]{--bg:#050d0a;--tx:#f4fbf7}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(5,13,10,.85);backdrop-filter:blur(12px);z-index:50}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(100px);opacity:.38;animation:drift 20s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:520px;height:520px;background:#0f9d6b;left:-120px;top:-80px}
+.orbs i:nth-child(2){width:420px;height:420px;background:#ffb800;right:-100px;top:35%;opacity:.16;animation-delay:-6s}
+.orbs i:nth-child(3){width:480px;height:480px;background:#16a085;left:30%;bottom:-160px;animation-delay:-12s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}h3{font-size:19px;margin-bottom:6px}
+.grad{background:linear-gradient(90deg,var(--pri),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}.ctr{text-align:center}.lead{font-size:18px;color:var(--mut);max-width:640px}.ctr .lead{margin:0 auto}
+.eb{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;transition:.3s}
+header.sc{background:rgba(5,13,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.lg{display:flex;align-items:center;gap:10px;font:800 20px Sora,sans-serif;color:var(--tx);text-decoration:none}
+.lg b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--pri2);display:flex;align-items:center;justify-content:center;font-size:21px}
+.lk{display:flex;gap:22px}.lk a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}.lk a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 30px;border-radius:99px;font-weight:800;text-decoration:none;color:#2b2100;background:linear-gradient(180deg,#ffe066,#ffc400);box-shadow:0 10px 32px rgba(255,196,0,.35);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-size:17px}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(255,196,0,.5)}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{to{left:140%}}
+.sm{padding:10px 20px;font-size:14px}
+.hero{padding:56px 0 70px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p.lead{margin:20px 0 28px}.ck{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:var(--mut);font-weight:600}.ck span:before{content:"✓ ";color:var(--pri)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--bd);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:20px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--pri);animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(44,196,139,.7)}100%{box-shadow:0 0 0 10px rgba(44,196,139,0)}}
+.phone{width:290px;height:540px;margin:0 auto;border-radius:40px;background:#0b1511;border:6px solid #22332b;padding:18px 14px;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 80px rgba(44,196,139,.18);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(-1deg)}}
+.pt1{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px}.pt1 span{font-size:11px;color:var(--mut)}
+.kk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.kk div{background:#121d18;border:1px solid #1f3128;border-radius:10px;padding:7px;font-size:9px;color:var(--mut)}.kk b{display:block;font-size:12px;color:#fff}
+.kk .rd{color:var(--red)}.kk .gn{color:var(--pri)}
+.cd{background:#121d18;border:1px solid #1f3128;border-radius:12px;padding:10px;margin-bottom:8px;font-size:11px;position:relative;opacity:0;animation:cin .6s forwards}
+.cd:nth-of-type(1){animation-delay:.4s}.cd:nth-of-type(2){animation-delay:.8s}.cd:nth-of-type(3){animation-delay:1.2s}.cd:nth-of-type(4){animation-delay:1.6s}
+@keyframes cin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.cd b{display:block;font-size:12px}.cd span{color:var(--mut)}
+.tg{position:absolute;right:9px;top:9px;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid currentColor;font-style:normal}
+.t1{color:var(--red)}.t2{color:var(--pri)}.t3{color:#fdb022}.t4{color:var(--mut)}
+.fb{position:absolute;background:#fff;color:#0a2a1d;font-weight:800;font-size:12px;padding:9px 13px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);white-space:nowrap}
+.f1{left:-46px;top:150px;animation:fb1 5s infinite}.f2{right:-34px;bottom:90px;background:var(--pri);color:#04241a;animation:fb1 5s 2.5s infinite}
+@keyframes fb1{0%,10%{opacity:0;transform:translateY(20px) scale(.8)}20%,70%{opacity:1;transform:none}85%,100%{opacity:0;transform:translateY(-12px)}}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin-top:18px}
+.mqw{overflow:hidden;border-block:1px solid var(--bd);padding:16px 0;background:rgba(255,255,255,.02)}
+.mq{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font-weight:700;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.vg{display:grid;grid-template-columns:1fr auto;gap:46px;align-items:center}
+.vb{width:min(100%,400px);height:790px;border:0;border-radius:26px;background:#04130d;box-shadow:0 0 0 1px var(--bd),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(44,196,139,.22)}
+.bul{list-style:none;padding:0;margin:20px 0 0}.bul li{padding:8px 0 8px 32px;position:relative}.bul li:before{content:"✓";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.chat{max-width:420px;margin:0 auto}
+.bb{max-width:82%;padding:10px 14px;border-radius:14px 14px 2px 14px;background:#dcf8c6;color:#111;margin:10px 0 2px auto;font-size:15px}
+.mt{text-align:right;font-size:12px;color:var(--mut)}.mt b{color:#53bdeb}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px;backdrop-filter:blur(8px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);border-color:rgba(44,196,139,.55);box-shadow:0 22px 50px rgba(15,157,107,.2)}
+.ic{font-size:34px;display:inline-block;margin-bottom:10px;transition:transform .3s}.card:hover .ic{transform:scale(1.2) rotate(-6deg)}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.st{counter-increment:s}.st:before{content:counter(s);display:flex;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));align-items:center;justify-content:center;font:800 20px Sora,sans-serif;margin-bottom:14px;color:#04241a}
+.steps{counter-reset:s}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,rgba(15,157,107,.2),rgba(255,255,255,.04));border:1px solid var(--bd);border-radius:28px;padding:38px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:14px 0 6px}
+input[type=number]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:rgba(0,0,0,.35);color:var(--tx);font:inherit;font-size:18px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.big{font:800 clamp(40px,7vw,64px) Sora,sans-serif;color:var(--red);line-height:1}
+.res{margin-top:14px;padding:14px;border-radius:14px;background:rgba(44,196,139,.12);border:1px solid rgba(44,196,139,.35);font-size:15px}
+.dp:empty{display:none}.dp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.pr{max-width:470px;margin:40px auto 0;padding:2px;border-radius:30px;background:conic-gradient(from var(--a,0deg),var(--pri),var(--yel),var(--pri2),var(--pri));animation:rt 6s linear infinite;box-shadow:0 30px 90px rgba(44,196,139,.25)}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes rt{to{--a:360deg}}
+.pi{background:#07140e;border-radius:28px;padding:38px 30px;text-align:center}
+.pv{font:800 76px Sora,sans-serif;line-height:1;margin:14px 0 4px}.pv small{font-size:22px;color:var(--mut);font-weight:600}
+.pi ul{list-style:none;padding:0;margin:24px 0;text-align:left}.pi li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--bd)}.pi li:before{content:"✓";position:absolute;left:0;color:var(--pri);font-weight:800}
+.pi .btn{width:100%}.tag{display:inline-block;background:rgba(255,210,63,.14);color:var(--yel);font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+details[open]{border-color:rgba(44,196,139,.5)}
+summary{cursor:pointer;padding:18px 54px 18px 22px;font-weight:700;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--pri);transition:transform .3s}
+details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0;padding:0 22px 20px;color:var(--mut);animation:op .4s}
+@keyframes op{from{opacity:0;transform:translateY(-8px)}}
+.fin{text-align:center;padding:100px 0;background:radial-gradient(60% 80% at 50% 50%,rgba(15,157,107,.35),transparent)}
+footer{border-top:1px solid var(--bd);padding:34px 0 120px;text-align:center;color:var(--mut);font-size:14px}
+#toast{position:fixed;left:20px;bottom:24px;z-index:60;display:flex;gap:12px;align-items:center;max-width:330px;background:rgba(14,28,22,.95);backdrop-filter:blur(12px);border:1px solid rgba(44,196,139,.4);border-radius:16px;padding:12px 16px;box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:14px;font-weight:600;transform:translateY(120px);opacity:0;transition:.5s cubic-bezier(.2,1.2,.4,1)}
+#toast.on{transform:none;opacity:1}#toast em{font-style:normal;font-size:24px}
+#stk{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(5,13,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:none;transform:translateY(100%);transition:.4s}
+#stk.on{transform:none}#stk .btn{width:100%;padding:14px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s;transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hg,.vg,.pg,.calc{grid-template-columns:1fr}.lk{display:none}.vg .vb{margin:0 auto}.hero{padding-top:30px}.f1{left:-10px}.f2{right:-6px}section{padding:60px 0}.calc{padding:24px}#stk{display:block}#toast{bottom:84px;left:12px;right:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cd{opacity:1}}
+</style>
+</head>
+<body>
+<div class="orbs"><i></i><i></i><i></i></div>
+<header id="hd"><div class="wrap nav"><a class="lg" href="#topo"><b>$</b>CobraFácil</a>
+<nav class="lk"><a href="#video">Vídeo</a><a href="#recursos">Recursos</a><a href="#calculadora">Calculadora</a><a href="#preco">Preço</a><a href="#faq">Dúvidas</a></nav>
+<a class="btn sm" href="https://pay.hotmart.com/O108707220N" target="_blank" rel="noopener">Assinar agora</a></div></header>
+
+<main id="topo">
+<section class="hero"><div class="wrap hg">
+<div><span class="pill rv"><i></i>Cobranças e recibos pelo WhatsApp</span>
+<h1 class="rv" style="--d:.1s">Receba em dia.<br><span class="grad">Sem constrangimento.</span></h1>
+<p class="lead rv" style="--d:.2s">O CobraFácil organiza as suas cobranças, deixa a mensagem pronta no WhatsApp e emite o recibo em um toque. Feito para autônomos e pequenos negócios.</p>
+<div class="rv" style="--d:.3s"><a class="btn" href="https://pay.hotmart.com/O108707220N" target="_blank" rel="noopener">Quero cobrar sem vergonha →</a></div>
+<div class="ck rv" style="--d:.4s"><span>Sem fidelidade</span><span>Cancele quando quiser</span><span>Pagamento seguro pela Hotmart</span></div></div>
+<div class="rv" style="--d:.2s"><div class="phone"><div class="pt1"><b>CobraFácil</b><span>Este mês</span></div>
+<div class="kk"><div>A receber<b data-count="1480" data-pre="R$ ">R$ 0</b></div><div>Em atraso<b class="rd" data-count="320" data-pre="R$ ">R$ 0</b></div><div>Recebido<b class="gn" data-count="2150" data-pre="R$ ">R$ 0</b></div></div>
+<div class="cd"><b>Maria Souza</b><span>R$ 80,00 · mensal</span><i class="tg t1">Atrasado 3d</i></div>
+<div class="cd"><b>João Pedro</b><span>R$ 150,00 · aula</span><i class="tg t3">Vence hoje</i></div>
+<div class="cd"><b>Ana Lima</b><span>R$ 60,00 · serviço</span><i class="tg t4">Em 4d</i></div>
+<div class="cd"><b>Carlos Mendes</b><span>R$ 220,00 · manutenção</span><i class="tg t2">Pago ✓</i></div>
+<div class="fb f1">💬 Mensagem pronta em 1 toque</div><div class="fb f2">✓ Pago · recibo enviado</div></div>
+<div class="cap">Dados de exemplo, apenas ilustrativos.</div></div>
+</div></section>
+
+<div class="mqw"><div class="mq" id="mq"><span>💬 Mensagem pronta no WhatsApp</span><span>🧾 Recibo em um toque</span><span>📊 Painel do mês</span><span>🌍 Vários países e moedas</span><span>☁️ Dados na nuvem</span><span>📱 Instala no celular</span><span>🔁 Cobranças mensais</span><span>💳 M-Pesa, Pix, IBAN ou link</span></div></div>
+
+<section id="video"><div class="wrap vg">
+<div><span class="eb rv">Assista em 1 minuto</span><h2 class="rv">Veja o CobraFácil <span class="grad">em ação</span></h2>
+<p class="lead rv">Em pouco mais de um minuto você entende como o app tira o peso de cobrar e devolve o controle do seu dinheiro.</p>
+<ul class="bul rv"><li>Cadastre cobranças em segundos</li><li>Lembrete educado, pronto para enviar</li><li>Recibo na hora e painel do mês</li></ul>
+<p class="mut rv" style="margin-top:18px;font-size:14px">Dica: ligue o som e toque em “Assistir”.</p></div>
+<div class="rv" style="--d:.15s"><iframe class="vb" title="Vídeo CobraFácil" allow="autoplay; fullscreen" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;CobraFácil: VSL animada&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#04130d;--pri:#2cc48b;--pri2:#0f9d6b;--yel:#ffd23f;--red:#ff5c4d;--tx:#fff;--mut:#b7d9ca;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#box{position:relative}
+#stage{position:absolute;left:0;top:0;width:360px;height:640px;transform-origin:0 0;overflow:hidden;border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,#0d5a40 0%,#06251a 55%,#04130d 100%);transition:background .4s}
+#stage.r{background:radial-gradient(120% 80% at 50% 0%,#6b1414 0%,#2a0a0a 55%,#130404 100%)}
+#sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}
+.big{font-size:36px;line-height:1.1;font-weight:900;letter-spacing:-.5px;margin:6px 0}
+.hl{color:var(--yel)}.gr{color:var(--pri)}.rd{color:var(--red)}
+.emo{font-size:80px;line-height:1}
+.w{display:inline-block;animation:wp .4s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+@keyframes wp{from{opacity:0;transform:translateY(26px) scale(.7)}to{opacity:1;transform:none}}
+.pop,.up{animation:pop .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+.up{animation-name:up}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.flash{position:absolute;inset:0;background:#ff3b2f;animation:fl .6s both;pointer-events:none}
+@keyframes fl{from{opacity:.95}to{opacity:0}}
+.row{position:relative;font-size:25px;font-weight:800;margin:8px 0;display:inline-block;animation:up .4s both;animation-delay:var(--d)}
+.row:after{content:&quot;&quot;;position:absolute;left:-6px;top:55%;height:5px;width:0;background:var(--red);border-radius:3px;animation:line .35s forwards;animation-delay:calc(var(--d) + .5s)}
+@keyframes line{to{width:calc(100% + 12px)}}
+.ch{width:100%;text-align:left}
+.bb{max-width:82%;padding:9px 12px;border-radius:12px 12px 2px 12px;background:#dcf8c6;color:#111;font-size:15px;margin:9px 0 2px auto;animation:up .45s both;animation-delay:var(--d)}
+.mt{text-align:right;font-size:11px;color:#8fb3a3;animation:up .4s both;animation-delay:var(--d)}
+.mt b{color:#53bdeb}
+.logo{width:116px;height:116px;border-radius:50%;background:#fff;color:var(--pri2);font-size:78px;font-weight:900;display:flex;align-items:center;justify-content:center;animation:spin .8s cubic-bezier(.2,1.4,.4,1) both,ring 1.2s .6s infinite}
+@keyframes spin{from{transform:rotate(-200deg) scale(0)}to{transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(44,196,139,.6)}100%{box-shadow:0 0 0 34px rgba(44,196,139,0)}}
+.ph{width:216px;height:410px;border-radius:28px;background:#0f1318;border:4px solid #2a323d;overflow:hidden;padding:12px 10px;text-align:left;position:relative;animation:up .5s both;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ph h4{margin:0 0 9px;font-size:14px}
+.fl{background:#181e26;border:1px solid #2a323d;border-radius:8px;padding:9px;font-size:12px;margin-bottom:8px;overflow:hidden;white-space:nowrap;animation:ty .7s steps(18) both;animation-delay:var(--d)}
+@keyframes ty{from{max-width:0;opacity:.4}to{max-width:100%;opacity:1}}
+.kp{display:flex;gap:5px;margin-bottom:10px}
+.kp div{flex:1;background:#181e26;border:1px solid #2a323d;border-radius:8px;padding:5px;font-size:8px;color:#98a2b3}
+.kp b{display:block;font-size:10px;color:#fff;margin-top:1px}
+.cd{background:#181e26;border:1px solid #2a323d;border-radius:10px;padding:8px;margin-bottom:7px;font-size:10px;position:relative;animation:up .4s both;animation-delay:var(--d)}
+.cd b{font-size:11px;display:block}.cd span{color:#98a2b3}
+.tg{position:absolute;right:8px;top:8px;font-size:8px;font-weight:800;padding:2px 6px;border-radius:99px;border:1px solid currentColor;font-style:normal}
+.t1{color:#f97066}.t2{color:#47cd89;animation:pop .4s .6s both}.am{color:#fdb022}.mu{color:#98a2b3}
+.bt{display:inline-block;margin-top:6px;background:#2cc48b;color:#06241a;font-weight:800;font-size:10px;padding:5px 11px;border-radius:7px;animation:tap .5s var(--d,1.2s) 2}
+@keyframes tap{50%{transform:scale(1.25)}}
+.bub{position:absolute;left:12px;right:12px;bottom:16px;background:#dcf8c6;color:#111;border-radius:12px 12px 2px 12px;padding:10px;font-size:10px;line-height:1.35;animation:pop .5s 1.6s both;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--pri2);color:#fff;font-weight:800;font-size:11px;text-align:center;padding:10px;border-radius:10px;animation:up .4s 1.2s both}
+.chip{display:block;background:#fff;color:#06251a;font-weight:900;font-size:19px;padding:11px 18px;border-radius:99px;margin:6px 0;animation:pop .5s both;animation-delay:var(--d);box-shadow:0 5px 0 var(--pri2)}
+.price{font-size:72px;font-weight:900;color:var(--yel);line-height:1;animation:pop .6s .3s both}
+.cta{display:inline-block;background:var(--yel);color:#2b2100;font-weight:900;font-size:24px;padding:16px 30px;border-radius:99px;margin-top:16px;animation:pop .5s .6s both,beat 1s 1.2s infinite;box-shadow:0 8px 0 #c79a00}
+@keyframes beat{50%{transform:scale(1.08)}}
+.sub{font-size:15px;color:var(--mut);margin-top:12px;font-weight:600}
+.st{position:absolute;left:14px;right:14px;bottom:26px;z-index:8;display:none;text-align:center;font-size:16px;font-weight:900;line-height:1.25;background:rgba(0,0,0,.62);padding:8px 12px;border-radius:12px}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--yel);z-index:9;transition:width .5s}
+#ov{position:absolute;inset:0;z-index:10;background:rgba(4,19,13,.78);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#ov span{background:var(--yel);color:#2b2100;font-weight:900;font-size:20px;padding:14px 26px;border-radius:99px}
+#ui{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;transition:opacity .4s;max-width:380px}
+#ui.hide{opacity:0;pointer-events:none}
+button{border:0;border-radius:99px;padding:11px 20px;font:inherit;font-weight:800;background:var(--pri);color:#06241a;cursor:pointer}
+label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:5px}
+select{max-width:210px;background:#0d2a1f;color:#fff;border:1px solid #2a5a45;border-radius:8px;padding:6px;font:inherit;font-size:12px}
+#hint{font-size:12px;color:var(--mut);margin-top:8px;max-width:360px;text-align:center}
+#stage.p{background:radial-gradient(120% 80% at 50% 0%,#5b21b6 0%,#2a0f5e 55%,#120628 100%)}
+#sc.sk{animation:skk .45s}
+@keyframes skk{15%{transform:translate(-7px,5px)}35%{transform:translate(8px,-6px)}55%{transform:translate(-5px,-4px)}75%{transform:translate(4px,5px)}}
+.fxl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt{position:absolute;top:100%;font-style:normal;opacity:.9;animation:rise var(--t) ease-in infinite}
+.pt.dn{top:-8%;animation-name:fall}
+@keyframes rise{to{transform:translateY(-740px) rotate(40deg)}}
+@keyframes fall{to{transform:translateY(740px) rotate(-30deg)}}
+.cf{position:absolute;top:-4%;width:8px;height:14px;animation:cfall var(--t) linear both}
+@keyframes cfall{to{transform:translateY(700px) rotate(var(--r))}}
+.sun{position:absolute;left:50%;top:36%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 10deg,transparent 10deg 20deg);animation:rot 10s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.slam{animation:slam .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d,0s)}
+@keyframes slam{0%{opacity:0;transform:scale(3.2) rotate(-6deg)}70%{opacity:1;transform:scale(.92) rotate(2deg)}100%{opacity:1;transform:none}}
+.run{display:inline-block;font-size:74px;animation:runx 1.9s linear infinite}
+@keyframes runx{from{transform:translateX(-170px) scaleX(-1)}to{transform:translateX(190px) scaleX(-1)}}
+.bnc{display:inline-block;animation:bnc .8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bnc{50%{transform:translateY(-18px)}}
+.stamp{display:inline-block;border:6px solid var(--yel);color:var(--yel);padding:10px 16px;border-radius:14px;font-weight:900;font-size:34px;animation:stamp .6s .2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(3) rotate(-30deg)}to{opacity:1;transform:rotate(-6deg)}}
+.z{position:relative;z-index:2}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;box&quot;&gt;&lt;div id=&quot;stage&quot;&gt;
+&lt;div id=&quot;sc&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;st&quot; id=&quot;st&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;ov&quot;&gt;&lt;span&gt;▶ Assistir&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;ui&quot;&gt;&lt;button id=&quot;go&quot;&gt;↺ Reiniciar&lt;/button&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;nv&quot; checked&gt; 🎙 Narração&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;mu&quot; checked&gt; 🎵 Música&lt;/label&gt;&lt;select id=&quot;vz&quot; aria-label=&quot;Voz da narração&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div id=&quot;hint&quot;&gt;Para gravar com som, use um gravador de ecrã com áudio do sistema ativado. A duração de cada cena acompanha a voz escolhida.&lt;/div&gt;
+&lt;script&gt;
+function R(a,b){return a+Math.random()*(b-a)}
+function PT(l,n,c){var h=&quot;&quot;;for(var i=0;i&lt;n;i++)h+=&#x27;&lt;i class=&quot;pt &#x27;+(c||&quot;&quot;)+&#x27;&quot; style=&quot;left:&#x27;+R(2,92)+&#x27;%;--t:&#x27;+R(2.2,4)+&#x27;s;animation-delay:&#x27;+R(0,2.5)+&#x27;s;font-size:&#x27;+R(20,38)+&#x27;px&quot;&gt;&#x27;+l[i%l.length]+&quot;&lt;/i&gt;&quot;;return&#x27;&lt;div class=&quot;fxl&quot;&gt;&#x27;+h+&quot;&lt;/div&gt;&quot;}
+function CF(n){var c=[&quot;#ffd23f&quot;,&quot;#2cc48b&quot;,&quot;#ff5c4d&quot;,&quot;#4cc9f0&quot;,&quot;#fff&quot;],h=&quot;&quot;;for(var i=0;i&lt;n;i++)h+=&#x27;&lt;i class=&quot;cf&quot; style=&quot;left:&#x27;+R(0,100)+&#x27;%;background:&#x27;+c[i%5]+&#x27;;--t:&#x27;+R(1.6,3.2)+&#x27;s;animation-delay:&#x27;+R(0,1.2)+&#x27;s;--r:&#x27;+R(-720,720)+&#x27;deg&quot;&gt;&lt;/i&gt;&#x27;;return&#x27;&lt;div class=&quot;fxl&quot;&gt;&#x27;+h+&quot;&lt;/div&gt;&quot;}
+function $(i){return document.getElementById(i)}
+function K(t){return t.split(&quot; &quot;).map(function(w,i){return&#x27;&lt;span class=&quot;w&#x27;+(w.charAt(0)==&quot;*&quot;?&quot; hl&quot;:&quot;&quot;)+&#x27;&quot; style=&quot;--d:&#x27;+(i*.09)+&#x27;s&quot;&gt;&#x27;+w.replace(/\*/g,&quot;&quot;)+&quot;&lt;/span&gt;&quot;}).join(&quot; &quot;)}
+function PH(x){return&#x27;&lt;div class=&quot;ph&quot;&gt;&#x27;+x+&quot;&lt;/div&gt;&quot;}
+function count(id,to,ms,d){var e=$(id),s=performance.now()+d,p0=e.getAttribute(&quot;data-p&quot;)||&quot;R$ &quot;;(function f(n){var p=Math.max(0,Math.min(1,(n-s)/ms));e.textContent=p0+Math.round(to*p).toLocaleString(&quot;pt-BR&quot;);if(p&lt;1&amp;&amp;document.body.contains(e))requestAnimationFrame(f)})(performance.now())}
+var S=[
+{b:&quot;r&quot;,ns:1,sk:1,n:&quot;Atenção! Se você cobra clientes pelo WhatsApp, este vídeo vai mudar o seu mês!&quot;,v:function(){return PT([&quot;💸&quot;,&quot;💸&quot;,&quot;📉&quot;,&quot;😬&quot;],14)+&#x27;&lt;div class=&quot;big slam z&quot; style=&quot;font-size:58px;color:var(--yel)&quot;&gt;ATENÇÃO!&lt;/div&gt;&lt;div class=&quot;big z&quot; style=&quot;margin-top:14px;font-size:30px&quot;&gt;&#x27;+K(&quot;Cobra clientes pelo *WhatsApp?*&quot;)+&quot;&lt;/div&gt;&quot;}},
+{b:&quot;r&quot;,ns:1,n:&quot;Você trabalha, entrega o serviço… e o cliente some na hora de pagar!&quot;,v:function(){return&#x27;&lt;div class=&quot;run&quot;&gt;🏃&lt;/div&gt;&lt;div class=&quot;emo&quot; style=&quot;font-size:44px&quot;&gt;💨&lt;/div&gt;&lt;div class=&quot;big&quot; style=&quot;margin-top:16px;font-size:32px&quot;&gt;&#x27;+K(&quot;O cliente *some* na hora de *pagar!*&quot;)+&quot;&lt;/div&gt;&quot;}},
+{b:&quot;r&quot;,n:&quot;Aí você manda mensagem. Manda outra. E outra. E nada!&quot;,v:function(){return&#x27;&lt;div class=&quot;ch&quot;&gt;&lt;div class=&quot;bb&quot; style=&quot;--d:.1s&quot;&gt;Oi, Maria! Sobre o pagamento…&lt;/div&gt;&lt;div class=&quot;mt&quot; style=&quot;--d:.4s&quot;&gt;&lt;b&gt;✓✓&lt;/b&gt; visto&lt;/div&gt;&lt;div class=&quot;bb&quot; style=&quot;--d:.9s&quot;&gt;Oi? 😅&lt;/div&gt;&lt;div class=&quot;mt&quot; style=&quot;--d:1.2s&quot;&gt;&lt;b&gt;✓✓&lt;/b&gt; visto&lt;/div&gt;&lt;div class=&quot;bb&quot; style=&quot;--d:1.7s&quot;&gt;Maria??? 🙏&lt;/div&gt;&lt;div class=&quot;mt&quot; style=&quot;--d:2s&quot;&gt;&lt;b&gt;✓✓&lt;/b&gt; visto · sem resposta&lt;/div&gt;&lt;/div&gt;&#x27;}},
+{b:&quot;r&quot;,sk:1,n:&quot;Dez clientes atrasados, oitenta reais cada. São oitocentos reais parados, todo mês!&quot;,f:function(){count(&quot;m1&quot;,800,1300,1200)},v:function(){return PT([&quot;💸&quot;],10)+&#x27;&lt;div class=&quot;big up z&quot; style=&quot;--d:.1s&quot;&gt;10 clientes&lt;/div&gt;&lt;div class=&quot;big up z&quot; style=&quot;--d:.6s&quot;&gt;× R$ 80 em atraso&lt;/div&gt;&lt;div id=&quot;m1&quot; class=&quot;big rd slam z&quot; data-p=&quot;= R$ &quot; style=&quot;font-size:60px;--d:1.2s;margin-top:14px&quot;&gt;= R$ 0&lt;/div&gt;&lt;div class=&quot;sub up z&quot; style=&quot;--d:2s&quot;&gt;parados todo mês (exemplo)&lt;/div&gt;&#x27;}},
+{ns:1,sk:1,n:&quot;Mas calma! Existe um jeito simples de acabar com isso!&quot;,v:function(){return&#x27;&lt;div class=&quot;sun&quot;&gt;&lt;/div&gt;&lt;div class=&quot;emo bnc z&quot;&gt;😎&lt;/div&gt;&lt;div class=&quot;big slam z&quot; style=&quot;margin-top:14px;font-size:46px;--d:.2s&quot;&gt;MAS &lt;span class=&quot;hl&quot;&gt;CALMA!&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;big up z&quot; style=&quot;--d:1s;font-size:24px&quot;&gt;Existe um jeito simples.&lt;/div&gt;&#x27;}},
+{ns:1,sk:1,n:&quot;Conheça o CobraFácil! O app que organiza tudo e deixa a mensagem pronta para você!&quot;,v:function(){return&#x27;&lt;div class=&quot;sun&quot;&gt;&lt;/div&gt;&#x27;+CF(36)+&#x27;&lt;div class=&quot;logo z&quot;&gt;$&lt;/div&gt;&lt;div class=&quot;big up z&quot; style=&quot;--d:.6s;font-size:46px&quot;&gt;Cobra&lt;span class=&quot;gr&quot;&gt;Fácil&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sub up z&quot; style=&quot;--d:1s;font-size:18px;color:#fff&quot;&gt;Cobranças e recibos pelo WhatsApp&lt;/div&gt;&#x27;}},
+{n:&quot;Cadastre o cliente, o valor e o vencimento. Em segundos!&quot;,v:function(){return PH(&#x27;&lt;h4&gt;Nova cobrança&lt;/h4&gt;&lt;div class=&quot;fl&quot; style=&quot;--d:.2s&quot;&gt;Maria Souza&lt;/div&gt;&lt;div class=&quot;fl&quot; style=&quot;--d:.8s&quot;&gt;R$ 80,00&lt;/div&gt;&lt;div class=&quot;fl&quot; style=&quot;--d:1.4s&quot;&gt;Vence 25/11 · mensal&lt;/div&gt;&lt;span class=&quot;bt&quot; style=&quot;--d:2.2s&quot;&gt;Salvar&lt;/span&gt;&#x27;)}},
+{n:&quot;No dia certo, a mensagem já está pronta. Um toque, e o WhatsApp abre!&quot;,v:function(){return PH(&#x27;&lt;h4&gt;CobraFácil&lt;/h4&gt;&lt;div class=&quot;cd&quot; style=&quot;--d:.1s&quot;&gt;&lt;b&gt;Maria Souza&lt;/b&gt;&lt;span&gt;R$ 80,00 · mensal&lt;/span&gt;&lt;i class=&quot;tg t1&quot;&gt;Atrasado 3d&lt;/i&gt;&lt;br&gt;&lt;span class=&quot;bt&quot; style=&quot;--d:.8s&quot;&gt;Cobrar&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;cd&quot; style=&quot;--d:.3s&quot;&gt;&lt;b&gt;João Pedro&lt;/b&gt;&lt;span&gt;R$ 150,00&lt;/span&gt;&lt;i class=&quot;tg am&quot;&gt;Vence hoje&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;bub&quot; style=&quot;animation-delay:1.3s&quot;&gt;Olá, Maria! Passando para lembrar do pagamento de R$ 80,00. Se já pagou, desconsidere. Obrigado! ✓✓&lt;/div&gt;&#x27;)}},
+{b:&quot;p&quot;,ns:1,sk:1,n:&quot;Educado. Profissional. Sem constrangimento!&quot;,v:function(){return PT([&quot;✨&quot;,&quot;⭐&quot;,&quot;✨&quot;],12)+&#x27;&lt;div class=&quot;big slam z&quot; style=&quot;font-size:44px;color:var(--yel);--d:.1s&quot;&gt;EDUCADO.&lt;/div&gt;&lt;div class=&quot;big slam z&quot; style=&quot;font-size:38px;color:var(--pri);--d:.8s&quot;&gt;PROFISSIONAL.&lt;/div&gt;&lt;div class=&quot;big slam z&quot; style=&quot;font-size:34px;--d:1.5s&quot;&gt;SEM CONSTRANGIMENTO!&lt;/div&gt;&#x27;}},
+{n:&quot;Pagou? Toque, e o recibo vai na hora!&quot;,v:function(){return CF(26)+PH(&#x27;&lt;h4&gt;CobraFácil&lt;/h4&gt;&lt;div class=&quot;cd&quot;&gt;&lt;b&gt;Maria Souza&lt;/b&gt;&lt;span&gt;R$ 80,00 · mensal&lt;/span&gt;&lt;i class=&quot;tg t2&quot;&gt;Pago ✓&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;toast&quot; style=&quot;animation-delay:.5s&quot;&gt;✓ Pagamento registrado · Recibo enviado&lt;/div&gt;&#x27;)}},
+{n:&quot;E o painel mostra tudo: o que vai entrar, o que atrasou, e o que você já recebeu!&quot;,f:function(){count(&quot;k1&quot;,1480,1400,200);count(&quot;k2&quot;,320,1400,200);count(&quot;k3&quot;,2150,1400,200)},v:function(){return PH(&#x27;&lt;h4&gt;CobraFácil&lt;/h4&gt;&lt;div class=&quot;kp&quot;&gt;&lt;div&gt;A receber&lt;b id=&quot;k1&quot;&gt;R$ 0&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Em atraso&lt;b id=&quot;k2&quot; style=&quot;color:#f97066&quot;&gt;R$ 0&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Recebido&lt;b id=&quot;k3&quot; style=&quot;color:#47cd89&quot;&gt;R$ 0&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;cd&quot; style=&quot;--d:.6s&quot;&gt;&lt;b&gt;Maria Souza&lt;/b&gt;&lt;span&gt;R$ 80,00&lt;/span&gt;&lt;i class=&quot;tg t2&quot;&gt;Pago ✓&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;cd&quot; style=&quot;--d:.9s&quot;&gt;&lt;b&gt;João Pedro&lt;/b&gt;&lt;span&gt;R$ 150,00&lt;/span&gt;&lt;i class=&quot;tg am&quot;&gt;Vence hoje&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;cd&quot; style=&quot;--d:1.2s&quot;&gt;&lt;b&gt;Ana Lima&lt;/b&gt;&lt;span&gt;R$ 60,00&lt;/span&gt;&lt;i class=&quot;tg mu&quot;&gt;Em 4d&lt;/i&gt;&lt;/div&gt;&#x27;)}},
+{ns:1,n:&quot;Funciona no celular, guarda tudo na nuvem, serve em vários países e moedas, e aceita M-Pesa, Pix ou transferência!&quot;,v:function(){return&#x27;&lt;span class=&quot;chip&quot; style=&quot;--d:.2s&quot;&gt;📱 Funciona no celular&lt;/span&gt;&lt;span class=&quot;chip&quot; style=&quot;--d:1.1s&quot;&gt;☁️ Tudo guardado na nuvem&lt;/span&gt;&lt;span class=&quot;chip&quot; style=&quot;--d:2.1s&quot;&gt;🌍 Vários países e moedas&lt;/span&gt;&lt;span class=&quot;chip&quot; style=&quot;--d:3.1s&quot;&gt;💳 M-Pesa, Pix, IBAN ou link&lt;/span&gt;&#x27;}},
+{b:&quot;p&quot;,ns:1,n:&quot;Manicure, esteticista, professor, personal, técnico, lojista… se você cobra clientes todo mês, é para você!&quot;,v:function(){return&#x27;&lt;div class=&quot;emo&quot; style=&quot;font-size:46px&quot;&gt;&lt;span class=&quot;bnc&quot;&gt;💅&lt;/span&gt;&lt;span class=&quot;bnc&quot; style=&quot;--d:.12s&quot;&gt;🎓&lt;/span&gt;&lt;span class=&quot;bnc&quot; style=&quot;--d:.24s&quot;&gt;💪&lt;/span&gt;&lt;span class=&quot;bnc&quot; style=&quot;--d:.36s&quot;&gt;🔧&lt;/span&gt;&lt;span class=&quot;bnc&quot; style=&quot;--d:.48s&quot;&gt;🛍️&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;big&quot; style=&quot;margin-top:18px;font-size:32px&quot;&gt;&#x27;+K(&quot;Se você *cobra* clientes todo mês, é *para você!*&quot;)+&quot;&lt;/div&gt;&quot;}},
+{ns:1,n:&quot;Uma única cobrança recuperada pode pagar a sua assinatura do mês!&quot;,v:function(){return PT([&quot;🪙&quot;],10,&quot;dn&quot;)+&#x27;&lt;div class=&quot;big up z&quot;&gt;1 cobrança&lt;br&gt;&lt;span class=&quot;gr&quot;&gt;recuperada&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;big slam z&quot; style=&quot;--d:.9s;font-size:58px&quot;&gt;=&lt;/div&gt;&lt;div class=&quot;big up z&quot; style=&quot;--d:1.5s&quot;&gt;&lt;span class=&quot;hl&quot;&gt;assinatura paga&lt;/span&gt; ✓&lt;/div&gt;&#x27;}},
+{ns:1,sk:1,n:&quot;Assine hoje, sem fidelidade. Cancele quando quiser!&quot;,v:function(){return CF(22)+&#x27;&lt;div class=&quot;stamp z&quot;&gt;SEM FIDELIDADE&lt;/div&gt;&lt;div class=&quot;big up z&quot; style=&quot;--d:1s;margin-top:24px;font-size:30px&quot;&gt;Cancele &lt;span class=&quot;hl&quot;&gt;quando quiser&lt;/span&gt;&lt;/div&gt;&#x27;}},
+{ns:1,n:&quot;E a sua compra ainda é protegida pela garantia da Hotmart!&quot;,v:function(){return&#x27;&lt;div class=&quot;emo slam&quot; style=&quot;font-size:96px&quot;&gt;🛡️&lt;/div&gt;&lt;div class=&quot;big up&quot; style=&quot;--d:.5s;margin-top:14px&quot;&gt;&#x27;+K(&quot;Compra *protegida* pela garantia da *Hotmart*&quot;)+&quot;&lt;/div&gt;&quot;}},
+{ns:1,last:1,n:&quot;Pare de deixar dinheiro parado! Toque no botão e assine o CobraFácil agora!&quot;,v:function(){return CF(44)+&#x27;&lt;div class=&quot;sun&quot;&gt;&lt;/div&gt;&lt;div class=&quot;big z&quot; style=&quot;font-size:40px&quot;&gt;&#x27;+K(&quot;Pare de deixar *dinheiro* parado!&quot;)+&#x27;&lt;/div&gt;&lt;div class=&quot;cta z&quot;&gt;Assinar agora&lt;/div&gt;&lt;div class=&quot;sub up z bnc&quot; style=&quot;--d:1.4s&quot;&gt;⬇ Toque no botão abaixo&lt;/div&gt;&#x27;}}
+],tok=0,ft=0,cur=-1,voice=null,AC=null,mg=null,nz=null,nxt=0,step=0,mus=0;
+function fit(){var h=innerHeight-130,s=Math.min(innerWidth/360,h/640);$(&quot;stage&quot;).style.transform=&quot;scale(&quot;+s+&quot;)&quot;;$(&quot;box&quot;).style.width=360*s+&quot;px&quot;;$(&quot;box&quot;).style.height=640*s+&quot;px&quot;}
+addEventListener(&quot;resize&quot;,fit);fit();
+function voices(){var v=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(function(x){return/^pt/i.test(x.lang)}),s=$(&quot;vz&quot;);s.textContent=&quot;&quot;;v.forEach(function(x,i){var o=document.createElement(&quot;option&quot;);o.value=i;o.textContent=x.name+&quot; (&quot;+x.lang+&quot;)&quot;;s.appendChild(o)});var b=v.filter(function(x){return/pt[-_]BR/i.test(x.lang)})[0]||v[0];voice=b||null;if(b)s.value=v.indexOf(b);s._v=v}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=voices;voices()}
+$(&quot;vz&quot;).onchange=function(){voice=this._v[this.value]};
+function say(t,cb){if(!$(&quot;nv&quot;).checked||!window.speechSynthesis)return false;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=&quot;pt-BR&quot;;u.rate=1.14;u.pitch=1.02;u.onend=cb;u.onerror=cb;speechSynthesis.speak(u);return true}catch(e){return false}}
+function osc(t,ty,f1,f2,d,g,fl){var o=AC.createOscillator(),a=AC.createGain(),n=o;o.type=ty;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);if(fl){var f=AC.createBiquadFilter();f.type=&quot;lowpass&quot;;f.frequency.value=fl;o.connect(f);n=f}n.connect(a);a.connect(mg);o.start(t);o.stop(t+d+.02)}
+function noise(t,d,ty,f1,f2,g){var s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();s.buffer=nz;f.type=ty;f.frequency.setValueAtTime(f1,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(a);a.connect(mg);s.start(t);s.stop(t+d)}
+var BASS=[65.4,49,55,43.65],ARP=[523.25,659.25,784,659.25];
+function sched(){if(!AC)return;while(nxt&lt;AC.currentTime+.3){var s=step,b=s%8,bar=(s&gt;&gt;3)%4;if(b%2==0){osc(nxt,&quot;sine&quot;,150,45,.16,1);osc(nxt,&quot;sawtooth&quot;,BASS[bar],0,.25,.5,500)}else{noise(nxt,.05,&quot;highpass&quot;,7000,0,.35);osc(nxt,&quot;triangle&quot;,ARP[(s&gt;&gt;1)%4],0,.18,.18)}if(b==2||b==6)noise(nxt,.12,&quot;bandpass&quot;,1800,0,.5);nxt+=60/132/2;step++}}
+function startAudio(){stopAudio(true);if(!$(&quot;mu&quot;).checked)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null;return}mg=AC.createGain();mg.gain.value=.12;mg.connect(AC.destination);nz=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);var d=nz.getChannelData(0);for(var i=0;i&lt;d.length;i++)d[i]=Math.random()*2-1;nxt=AC.currentTime+.05;step=0;mus=setInterval(sched,80)}
+function stopAudio(now){clearInterval(mus);mus=0;if(window.speechSynthesis)speechSynthesis.cancel();if(AC){var c=AC,g=mg;AC=null;if(now){try{c.close()}catch(e){}}else{g.gain.linearRampToValueAtTime(0,c.currentTime+1.5);setTimeout(function(){try{c.close()}catch(e){}},1700)}}}
+function go(i){clearTimeout(ft);tok++;var my=tok;if(i&gt;=S.length){stopAudio();$(&quot;st&quot;).style.display=&quot;none&quot;;$(&quot;bar&quot;).style.width=&quot;100%&quot;;$(&quot;ui&quot;).className=&quot;&quot;;return}
+cur=i;var s=S[i],st=$(&quot;st&quot;),c0=$(&quot;sc&quot;);c0.className=&quot;&quot;;void c0.offsetWidth;if(s.sk){c0.className=&quot;sk&quot;;if(AC)osc(AC.currentTime,&quot;sine&quot;,90,35,.5,1.2)}$(&quot;stage&quot;).className=s.b||&quot;&quot;;$(&quot;sc&quot;).innerHTML=s.v();if(s.f)s.f();
+if(s.ns){st.style.display=&quot;none&quot;}else{st.textContent=s.n;st.style.display=&quot;block&quot;}
+$(&quot;bar&quot;).style.width=(i/S.length*100)+&quot;%&quot;;if(i&gt;0&amp;&amp;AC)noise(AC.currentTime,.4,&quot;bandpass&quot;,300,5000,.9);
+var d=Math.max(3,s.n.length/12.5+1)*1000,nx=function(){if(tok==my)go(i+1)};
+var sp=say(s.n,function(){if(tok!=my)return;clearTimeout(ft);ft=setTimeout(nx,s.last?1500:400)});
+ft=setTimeout(nx,sp?d+5000:d)}
+function play(){tok++;clearTimeout(ft);stopAudio(true);$(&quot;ov&quot;).style.display=&quot;none&quot;;$(&quot;ui&quot;).className=&quot;hide&quot;;
+if(window.speechSynthesis&amp;&amp;$(&quot;nv&quot;).checked){var w=new SpeechSynthesisUtterance(&quot; &quot;);w.volume=0;speechSynthesis.speak(w)}
+startAudio();go(0)}
+$(&quot;ov&quot;).onclick=play;$(&quot;go&quot;).onclick=play;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+</div></section>
+
+<section><div class="wrap pg">
+<div><span class="eb rv">Você conhece essa cena?</span><h2 class="rv">Você faz o serviço. <span class="grad">Cobrar é que pesa.</span></h2>
+<p class="lead rv">Mandar mensagem, esperar, insistir e ficar com vergonha. Cadernos esquecem, a memória falha e a conversa se perde no meio de outras.</p></div>
+<div class="chat rv" style="--d:.15s"><div class="bb">Oi, Maria! Sobre o pagamento…</div><div class="mt"><b>✓✓</b> visto</div><div class="bb">Oi? 😅</div><div class="mt"><b>✓✓</b> visto</div><div class="bb">Maria??? 🙏</div><div class="mt"><b>✓✓</b> visto · sem resposta</div></div>
+</div></section>
+
+<section id="recursos"><div class="wrap"><div class="ctr"><span class="eb rv">Recursos</span><h2 class="rv">Tudo para <span class="grad">receber em dia</span></h2><p class="lead rv">Simples de usar, pensado para quem cobra clientes pelo WhatsApp.</p></div>
+<div class="gr">
+<div class="card rv"><span class="ic">💬</span><h3>Mensagem pronta</h3><p>Lembrete antes do vencimento e cobrança em atraso, com texto educado. Um toque e o WhatsApp abre.</p></div>
+<div class="card rv" style="--d:.08s"><span class="ic">📊</span><h3>Painel do mês</h3><p>Veja quanto vai entrar, o que está em atraso e o que você já recebeu.</p></div>
+<div class="card rv" style="--d:.16s"><span class="ic">🧾</span><h3>Recibos em um toque</h3><p>Marcou como pago? O recibo sai pronto para enviar ao cliente.</p></div>
+<div class="card rv" style="--d:.24s"><span class="ic">🔁</span><h3>Cobranças mensais</h3><p>Ao marcar como pago, o próximo vencimento já fica agendado.</p></div>
+<div class="card rv"><span class="ic">🌍</span><h3>Vários países e moedas</h3><p>WhatsApp com código de país e a moeda que você usa.</p></div>
+<div class="card rv" style="--d:.08s"><span class="ic">💳</span><h3>O seu jeito de receber</h3><p>Coloque M-Pesa, Pix, IBAN, PayPal ou um link nas mensagens.</p></div>
+<div class="card rv" style="--d:.16s"><span class="ic">☁️</span><h3>Na nuvem</h3><p>Entre de qualquer aparelho e encontre tudo no lugar.</p></div>
+<div class="card rv" style="--d:.24s"><span class="ic">📱</span><h3>Instala no celular</h3><p>Adicione à tela inicial e use como um aplicativo.</p></div>
+</div></div></section>
+
+<section><div class="wrap ctr"><span class="eb rv">Como funciona</span><h2 class="rv">Três passos. <span class="grad">Zero complicação.</span></h2>
+<div class="gr steps" style="text-align:left">
+<div class="card st rv"><h3>Cadastre</h3><p>Nome, WhatsApp, valor e vencimento. Leva segundos.</p></div>
+<div class="card st rv" style="--d:.1s"><h3>Lembre com um toque</h3><p>A mensagem já está pronta. Você só toca em enviar.</p></div>
+<div class="card st rv" style="--d:.2s"><h3>Receba e registre</h3><p>Marque como pago, envie o recibo e acompanhe o painel.</p></div>
+</div></div></section>
+
+<section id="calculadora"><div class="wrap"><div class="calc rv">
+<div><span class="eb">Calculadora</span><h2>Quanto dinheiro está <span class="grad">parado?</span></h2>
+<label for="nc">Clientes em atraso: <b id="ncv">10</b></label><input type="range" id="nc" min="1" max="60" value="10">
+<label for="vm">Valor médio de cada cobrança (R$)</label><input type="number" id="vm" min="1" value="80" inputmode="decimal"></div>
+<div><div class="mut" style="font-size:14px">Dinheiro parado</div><div class="big" id="tot">R$ 0</div>
+<div class="res" id="rs"></div></div></div></div></section>
+
+<section><div class="wrap"><div class="ctr"><span class="eb rv">Para quem é</span><h2 class="rv">Se você cobra clientes, <span class="grad">é para você</span></h2><p class="lead rv">Exemplos de como o CobraFácil pode ser usado no dia a dia.</p></div>
+<div class="gr">
+<div class="card rv"><span class="ic">💅</span><h3>Manicure e esteticista</h3><p>Cadastre cada cliente e veja logo quem está em atraso.</p></div>
+<div class="card rv" style="--d:.08s"><span class="ic">🎓</span><h3>Professor particular</h3><p>Lembrete antes do vencimento da mensalidade, sem constrangimento.</p></div>
+<div class="card rv" style="--d:.16s"><span class="ic">💪</span><h3>Personal trainer</h3><p>Mensalidades de vários alunos num só painel.</p></div>
+<div class="card rv" style="--d:.24s"><span class="ic">🔧</span><h3>Técnicos e prestadores</h3><p>Cobrança por serviço, com recibo na hora.</p></div>
+<div class="card rv"><span class="ic">🛍️</span><h3>Pequenos lojistas</h3><p>Organize os fiados e cobre com educação.</p></div>
+</div>
+<div class="dp" id="dp"></div></div></section>
+
+<section id="preco"><div class="wrap ctr"><span class="eb rv">Oferta</span><h2 class="rv">Comece <span class="grad">hoje</span></h2><p class="lead rv">Um plano simples, sem letras miúdas.</p>
+<div class="pr rv"><div class="pi"><span class="tag">Plano mensal</span><div class="pv"><span data-count="39" data-pre="R$ ">R$ 39</span> <small>/mês</small></div>
+<div class="mut">Cobrança mensal recorrente pela Hotmart</div>
+<ul><li>Cobranças e clientes ilimitados</li><li>Mensagens prontas de WhatsApp</li><li>Recibos e histórico de pagamentos</li><li>Painel e relatório dos últimos meses</li><li>Dados na nuvem, de qualquer aparelho</li><li>Sem fidelidade: cancele quando quiser</li></ul>
+<a class="btn" href="https://pay.hotmart.com/O108707220N" target="_blank" rel="noopener">Quero assinar agora →</a>
+<p class="mut" style="font-size:13px;margin:14px 0 0">🔒 Pagamento processado pela Hotmart, com as garantias previstas na plataforma.</p></div></div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px"><div class="ctr"><span class="eb rv">Dúvidas</span><h2 class="rv">Perguntas <span class="grad">frequentes</span></h2></div>
+<div class="rv" style="margin-top:30px">
+<details><summary>Como recebo o acesso depois de assinar?</summary><p>Depois da compra aprovada, abra o app e crie a sua conta usando o mesmo e-mail da compra na Hotmart. O acesso é liberado em seguida.</p></details>
+<details><summary>O app envia as mensagens sozinho?</summary><p>Não. Ele deixa a mensagem pronta e abre o WhatsApp para você tocar em enviar. Assim você mantém o controle do que é enviado.</p></details>
+<details><summary>Funciona fora do Brasil?</summary><p>O app aceita WhatsApp de vários países e diferentes moedas. A assinatura é cobrada em reais pela Hotmart, então confira as formas de pagamento disponíveis no checkout.</p></details>
+<details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade. A assinatura pode ser cancelada pela Hotmart a qualquer momento.</p></details>
+<details><summary>Preciso instalar alguma coisa?</summary><p>Não. O CobraFácil funciona no navegador e pode ser adicionado à tela inicial do celular para abrir como um aplicativo.</p></details>
+<details><summary>Os meus dados ficam seguros?</summary><p>Os seus clientes e cobranças ficam guardados na sua conta e são acessados com o seu login.</p></details>
+</div></div></section>
+
+<section class="fin"><div class="wrap"><h2 class="rv" style="font-size:clamp(30px,5vw,54px)">Cada dia de atraso é dinheiro<br><span class="grad">que você não vê.</span></h2>
+<p class="lead rv" style="margin:16px auto 30px">Comece a cobrar com educação e receba em dia.</p>
+<div class="rv"><a class="btn" href="https://pay.hotmart.com/O108707220N" target="_blank" rel="noopener">Assinar o CobraFácil agora →</a></div></div></section>
+</main>
+<footer><div class="wrap">© CobraFácil · Pagamentos processados pela Hotmart</div></footer>
+<div id="toast"><em></em><span></span></div>
+<div id="stk"><a class="btn" href="https://pay.hotmart.com/O108707220N" target="_blank" rel="noopener">Assinar o CobraFácil →</a></div>
+<script>
+var FEED="",PRECO=39,DEP=[];
+function $(i){return document.getElementById(i)}
+function brl(n){return "R$ "+Math.round(n).toLocaleString("pt-BR")}
+var mq=$("mq");mq.innerHTML+=mq.innerHTML;
+var hd=$("hd"),stk=$("stk");
+addEventListener("scroll",function(){hd.className=scrollY>20?"sc":"";stk.className=scrollY>600?"on":""},{passive:true});
+function cu(e){var to=+e.getAttribute("data-count"),pre=e.getAttribute("data-pre")||"",s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1600),k=1-Math.pow(1-p,3);e.textContent=pre+Math.round(to*k).toLocaleString("pt-BR");if(p<1)requestAnimationFrame(f)})(s)}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){cu(x.target);io2.unobserve(x.target)}})},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(function(e){io2.observe(e)});
+function calc(){var n=+$("nc").value,v=+$("vm").value||0,t=n*v;$("ncv").textContent=n;$("tot").textContent=brl(t);
+$("rs").textContent=v>=PRECO?"Recuperar só 1 cobrança de "+brl(v)+" já paga a assinatura ("+brl(PRECO)+") e ainda sobram "+brl(v-PRECO)+".":"Com "+brl(t)+" parados, recuperar algumas cobranças já cobre a assinatura de "+brl(PRECO)+"."}
+$("nc").oninput=calc;$("vm").oninput=calc;calc();
+var POOL=[["💬","Mensagem de cobrança pronta em 1 toque"],["🧾","Recibo pronto para enviar em segundos"],["🌍","Funciona com WhatsApp de vários países"],["🔒","Pagamento processado pela Hotmart"],["📊","Veja quanto vai entrar no mês"],["⏱️","Cadastre uma cobrança em segundos"],["📱","Instale no celular como aplicativo"],["❌","Sem fidelidade: cancele quando quiser"],["🔁","Cobranças mensais com próximo vencimento automático"],["💳","M-Pesa, Pix, IBAN ou link nas suas mensagens"]],pi=0,Q=[];
+function toast(e,t){var o=$("toast");o.children[0].textContent=e;o.children[1].textContent=t;o.className="on";setTimeout(function(){o.className=""},5200)}
+function nextT(){if(Q.length){var q=Q.shift();toast("👏",q.name+" assinou o CobraFácil há "+q.mins+" min")}else{var p=POOL[pi++%POOL.length];toast(p[0],p[1])}}
+setTimeout(function l(){nextT();setTimeout(l,8200)},4500);
+if(FEED){var pull=function(){fetch(FEED).then(function(r){return r.json()}).then(function(a){if(Array.isArray(a))Q=a.slice(0,5)}).catch(function(){})};pull();setInterval(pull,60000)}
+if(DEP.length){var d=$("dp");DEP.forEach(function(x){var c=document.createElement("div");c.className="card rv in";var t=document.createElement("p");t.textContent="“"+x.texto+"”";var n=document.createElement("h3");n.style.marginTop="12px";n.textContent=x.nome;var r=document.createElement("p");r.textContent=x.cargo||"";c.appendChild(t);c.appendChild(n);c.appendChild(r);d.appendChild(c)})}
+</script>
+</body>
+</html>
